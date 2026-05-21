@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: brilliant-ajay-b835281b86-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-88474c-coll-328169a59b4c4c5e8108f8e76bae81fd/ # e.g. /infallible-naveen-... brilliant-ajay-b835281b86/
+  scaleTargetRef:
+    name: brilliant-ajay-b835281b86-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: brilliant-ajay-b835281b86-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
